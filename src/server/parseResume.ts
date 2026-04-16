@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { PDFParse } from "pdf-parse";
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 const ALLOWED_TYPES = [
@@ -7,11 +8,12 @@ const ALLOWED_TYPES = [
 ];
 
 export const parseResumeFn = createServerFn({ method: "POST" })
-  .validator((formData: unknown) => {
-    if (!(formData instanceof FormData)) {
-      throw new Error("Expected FormData");
-    }
+  .handler(async ({ request }) => {
+    if (!request) throw new Error("No request available");
+
+    const formData = await request.formData();
     const file = formData.get("file");
+
     if (!(file instanceof File)) {
       throw new Error("No file provided");
     }
@@ -21,18 +23,16 @@ export const parseResumeFn = createServerFn({ method: "POST" })
     if (!ALLOWED_TYPES.includes(file.type)) {
       throw new Error("Only PDF and DOCX files are allowed");
     }
-    return formData;
-  })
-  .handler(async ({ data: formData }) => {
-    const file = formData.get("file") as File;
-    const buffer = Buffer.from(await file.arrayBuffer());
+
+    const arrayBuf = await file.arrayBuffer();
+    const buffer = Buffer.from(arrayBuf);
     const isPdf = file.type === "application/pdf";
 
     let extractedText: string;
 
     if (isPdf) {
-      const pdfParse = (await import("pdf-parse")).default;
-      const result = await pdfParse(buffer);
+      const parser = new PDFParse();
+      const result = await parser.parseBuffer(buffer);
       extractedText = result.text;
     } else {
       const mammoth = await import("mammoth");

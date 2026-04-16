@@ -29,14 +29,13 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Algoprep – Resume Text Extractor" },
+      { name: "description", content: "Upload your resume and extract structured text instantly with Algoprep." },
+      { name: "author", content: "Algoprep" },
+      { property: "og:title", content: "Algoprep" },
+      { property: "og:description", content: "AI-powered resume text extraction" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {

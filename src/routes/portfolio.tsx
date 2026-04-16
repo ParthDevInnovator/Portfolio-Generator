@@ -2,6 +2,7 @@ import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { mockResumeData } from "@/lib/resumeData";
 import type { ResumeData } from "@/lib/resumeData";
+import { getResumeData } from "@/lib/resumeStore";
 import { MinimalTemplate } from "@/components/templates/MinimalTemplate";
 import { SimpleCardTemplate } from "@/components/templates/SimpleCardTemplate";
 import { Button } from "@/components/ui/button";
@@ -29,8 +30,9 @@ function PortfolioPage() {
   const [template, setTemplate] = useState<TemplateName>("minimal");
   const TemplateComponent = templates[template];
 
-  // Use mock data for now; future phases will pipe parsed JSON here
-  const data = mockResumeData;
+  const uploadedData = getResumeData();
+  const data = uploadedData ?? mockResumeData;
+  const isUsingMock = !uploadedData;
 
   return (
     <div className="min-h-screen bg-background">
@@ -61,6 +63,18 @@ function PortfolioPage() {
           </div>
         </div>
       </header>
+
+      {/* Mock data notice */}
+      {isUsingMock && (
+        <div className="max-w-5xl mx-auto px-4 pt-4">
+          <div className="rounded-lg bg-accent border border-border p-3 text-sm text-muted-foreground flex items-center justify-between">
+            <span>Showing sample data. Upload your resume to see your own portfolio.</span>
+            <Link to="/">
+              <Button variant="outline" size="sm">Upload Resume</Button>
+            </Link>
+          </div>
+        </div>
+      )}
 
       {/* Template render */}
       <main>

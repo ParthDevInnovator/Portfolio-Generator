@@ -1,7 +1,9 @@
 import { useState, useRef, useCallback } from "react";
-import { Link } from "@tanstack/react-router";
+import { useNavigate } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { parseResumeFn } from "@/server/parseResume";
+import { parseResumeText } from "@/lib/parseResumeText";
+import { setResumeData } from "@/lib/resumeStore";
 
 interface ParseResult {
   fileName: string;
@@ -17,6 +19,7 @@ export function ResumeUploader() {
   const [result, setResult] = useState<ParseResult | null>(null);
   const [dragOver, setDragOver] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const navigate = useNavigate();
 
   const handleFile = useCallback((f: File) => {
     const allowed = [
@@ -50,6 +53,13 @@ export function ResumeUploader() {
     } finally {
       setLoading(false);
     }
+  };
+
+  const handlePreviewPortfolio = () => {
+    if (!result) return;
+    const structured = parseResumeText(result.extractedText);
+    setResumeData(structured);
+    navigate({ to: "/portfolio" });
   };
 
   return (
@@ -120,11 +130,9 @@ export function ResumeUploader() {
               {result.extractedText}
             </pre>
           </div>
-          <Link to="/portfolio">
-            <Button className="w-full h-11 text-base">
-              Preview Portfolio →
-            </Button>
-          </Link>
+          <Button onClick={handlePreviewPortfolio} className="w-full h-11 text-base">
+            Preview Portfolio →
+          </Button>
         </div>
       )}
     </div>

@@ -108,16 +108,23 @@ export function ResumeUploader() {
 
       {/* Result */}
       {result && (
-        <div className="rounded-xl border bg-card p-6 space-y-3">
-          <div className="flex items-center justify-between">
-            <h3 className="text-lg font-semibold text-foreground">Extracted Text</h3>
-            <span className="text-xs font-mono bg-primary-light text-primary-dark rounded-full px-3 py-1">
-              {result.fileType} · {result.charCount.toLocaleString()} chars
-            </span>
+        <div className="space-y-4">
+          <div className="rounded-xl border bg-card p-6 space-y-3">
+            <div className="flex items-center justify-between">
+              <h3 className="text-lg font-semibold text-foreground">Extracted Text</h3>
+              <span className="text-xs font-mono bg-primary-light text-primary-dark rounded-full px-3 py-1">
+                {result.fileType} · {result.charCount.toLocaleString()} chars
+              </span>
+            </div>
+            <pre className="max-h-96 overflow-auto rounded-lg bg-muted p-4 text-sm text-foreground whitespace-pre-wrap font-mono leading-relaxed">
+              {result.extractedText}
+            </pre>
           </div>
-          <pre className="max-h-96 overflow-auto rounded-lg bg-muted p-4 text-sm text-foreground whitespace-pre-wrap font-mono leading-relaxed">
-            {result.extractedText}
-          </pre>
+          <Link to="/portfolio">
+            <Button className="w-full h-11 text-base">
+              Preview Portfolio →
+            </Button>
+          </Link>
         </div>
       )}
     </div>

@@ -8,10 +8,8 @@ const ALLOWED_TYPES = [
 ];
 
 export const parseResumeFn = createServerFn({ method: "POST" })
-  .handler(async ({ request }) => {
-    if (!request) throw new Error("No request available");
-
-    const formData = await request.formData();
+  .inputValidator((d: unknown) => d as FormData)
+  .handler(async ({ data: formData }) => {
     const file = formData.get("file");
 
     if (!(file instanceof File)) {
@@ -31,8 +29,8 @@ export const parseResumeFn = createServerFn({ method: "POST" })
     let extractedText: string;
 
     if (isPdf) {
-      const parser = new PDFParse();
-      const result = await parser.parseBuffer(buffer);
+      const parser = new PDFParse({ data: new Uint8Array(buffer) });
+      const result = await parser.getText();
       extractedText = result.text;
     } else {
       const mammoth = await import("mammoth");

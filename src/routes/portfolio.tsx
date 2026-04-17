@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { Briefcase } from "lucide-react";
 import { mockResumeData } from "@/lib/resumeData";
 import type { ResumeData } from "@/lib/resumeData";
 import { getResumeData } from "@/lib/resumeStore";
+import { getRole, ROLE_LABELS, type DevRole } from "@/lib/roleStore";
 import { MinimalTemplate } from "@/components/templates/MinimalTemplate";
 import { SimpleCardTemplate } from "@/components/templates/SimpleCardTemplate";
 import { Button } from "@/components/ui/button";

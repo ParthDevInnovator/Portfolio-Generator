@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { mockResumeData } from "@/lib/resumeData";
 import type { ResumeData } from "@/lib/resumeData";
@@ -28,11 +28,18 @@ const templates: Record<TemplateName, React.ComponentType<{ data: ResumeData }>>
 
 function PortfolioPage() {
   const [template, setTemplate] = useState<TemplateName>("minimal");
+  const [uploadedData, setUploadedData] = useState<ResumeData | null>(null);
+  const [hydrated, setHydrated] = useState(false);
   const TemplateComponent = templates[template];
 
-  const uploadedData = getResumeData();
+  // Read from sessionStorage after hydration (SSR-safe)
+  useEffect(() => {
+    setUploadedData(getResumeData());
+    setHydrated(true);
+  }, []);
+
   const data = uploadedData ?? mockResumeData;
-  const isUsingMock = !uploadedData;
+  const isUsingMock = hydrated && !uploadedData;
 
   return (
     <div className="min-h-screen bg-background">

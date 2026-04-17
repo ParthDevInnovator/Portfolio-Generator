@@ -59,7 +59,7 @@ export function ResumeUploader() {
     if (!result) return;
     const structured = parseResumeText(result.extractedText);
     setResumeData(structured);
-    navigate({ to: "/portfolio" });
+    navigate({ to: "/templates" });
   };
 
   return (

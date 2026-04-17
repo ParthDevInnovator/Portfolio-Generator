@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { Briefcase } from "lucide-react";
 import { mockResumeData } from "@/lib/resumeData";
 import type { ResumeData } from "@/lib/resumeData";
 import { getResumeData } from "@/lib/resumeStore";
+import { getRole, ROLE_LABELS, type DevRole } from "@/lib/roleStore";
 import { MinimalTemplate } from "@/components/templates/MinimalTemplate";
 import { SimpleCardTemplate } from "@/components/templates/SimpleCardTemplate";
 import { Button } from "@/components/ui/button";
@@ -29,13 +31,18 @@ const templates: Record<TemplateName, React.ComponentType<{ data: ResumeData }>>
 function PortfolioPage() {
   const [template, setTemplate] = useState<TemplateName>("minimal");
   const [uploadedData, setUploadedData] = useState<ResumeData | null>(null);
+  const [role, setRoleState] = useState<DevRole | null>(null);
   const [hydrated, setHydrated] = useState(false);
   const TemplateComponent = templates[template];
 
   // Read from sessionStorage after hydration (SSR-safe)
   useEffect(() => {
     setUploadedData(getResumeData());
+    setRoleState(getRole());
     setHydrated(true);
+    if (typeof console !== "undefined") {
+      console.log("[Portfolio] Selected role:", getRole());
+    }
   }, []);
 
   const data = uploadedData ?? mockResumeData;
@@ -70,6 +77,24 @@ function PortfolioPage() {
           </div>
         </div>
       </header>
+
+      {/* Role banner */}
+      {role && (
+        <div className="max-w-5xl mx-auto px-4 pt-4">
+          <div
+            className="rounded-lg border p-3 text-sm flex items-center justify-between"
+            style={{ background: "var(--gradient-card)", borderColor: "color-mix(in oklab, var(--primary) 25%, transparent)" }}
+          >
+            <span className="inline-flex items-center gap-2 text-primary-dark font-medium">
+              <Briefcase className="h-4 w-4" />
+              Role: {ROLE_LABELS[role]}
+            </span>
+            <Link to="/templates">
+              <Button variant="outline" size="sm">Change Role</Button>
+            </Link>
+          </div>
+        </div>
+      )}
 
       {/* Mock data notice */}
       {isUsingMock && (

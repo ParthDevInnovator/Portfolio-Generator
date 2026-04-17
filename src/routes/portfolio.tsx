@@ -78,6 +78,24 @@ function PortfolioPage() {
         </div>
       </header>
 
+      {/* Role banner */}
+      {role && (
+        <div className="max-w-5xl mx-auto px-4 pt-4">
+          <div
+            className="rounded-lg border p-3 text-sm flex items-center justify-between"
+            style={{ background: "var(--gradient-card)", borderColor: "color-mix(in oklab, var(--primary) 25%, transparent)" }}
+          >
+            <span className="inline-flex items-center gap-2 text-primary-dark font-medium">
+              <Briefcase className="h-4 w-4" />
+              Role: {ROLE_LABELS[role]}
+            </span>
+            <Link to="/templates">
+              <Button variant="outline" size="sm">Change Role</Button>
+            </Link>
+          </div>
+        </div>
+      )}
+
       {/* Mock data notice */}
       {isUsingMock && (
         <div className="max-w-5xl mx-auto px-4 pt-4">

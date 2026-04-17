@@ -131,7 +131,7 @@ export function ResumeUploader() {
             </pre>
           </div>
           <Button onClick={handlePreviewPortfolio} className="w-full h-11 text-base">
-            Preview Portfolio →
+            Continue: Choose Your Role →
           </Button>
         </div>
       )}

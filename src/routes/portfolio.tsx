@@ -31,13 +31,18 @@ const templates: Record<TemplateName, React.ComponentType<{ data: ResumeData }>>
 function PortfolioPage() {
   const [template, setTemplate] = useState<TemplateName>("minimal");
   const [uploadedData, setUploadedData] = useState<ResumeData | null>(null);
+  const [role, setRoleState] = useState<DevRole | null>(null);
   const [hydrated, setHydrated] = useState(false);
   const TemplateComponent = templates[template];
 
   // Read from sessionStorage after hydration (SSR-safe)
   useEffect(() => {
     setUploadedData(getResumeData());
+    setRoleState(getRole());
     setHydrated(true);
+    if (typeof console !== "undefined") {
+      console.log("[Portfolio] Selected role:", getRole());
+    }
   }, []);
 
   const data = uploadedData ?? mockResumeData;

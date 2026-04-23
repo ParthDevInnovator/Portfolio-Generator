@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Briefcase } from "lucide-react";
+import { Briefcase, Palette } from "lucide-react";
 import { mockResumeData } from "@/lib/resumeData";
 import type { ResumeData } from "@/lib/resumeData";
 import { getResumeData } from "@/lib/resumeStore";
 import { getRole, ROLE_LABELS, type DevRole } from "@/lib/roleStore";
+import { getTheme, type PortfolioTheme } from "@/lib/themeStore";
 import { MinimalTemplate } from "@/components/templates/MinimalTemplate";
 import { SimpleCardTemplate } from "@/components/templates/SimpleCardTemplate";
+import { NoelTemplate } from "@/components/templates/NoelTemplate";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/portfolio")({
@@ -32,6 +34,7 @@ function PortfolioPage() {
   const [template, setTemplate] = useState<TemplateName>("minimal");
   const [uploadedData, setUploadedData] = useState<ResumeData | null>(null);
   const [role, setRoleState] = useState<DevRole | null>(null);
+  const [theme, setThemeState] = useState<PortfolioTheme | null>(null);
   const [hydrated, setHydrated] = useState(false);
   const TemplateComponent = templates[template];
 
@@ -39,14 +42,37 @@ function PortfolioPage() {
   useEffect(() => {
     setUploadedData(getResumeData());
     setRoleState(getRole());
+    setThemeState(getTheme());
     setHydrated(true);
-    if (typeof console !== "undefined") {
-      console.log("[Portfolio] Selected role:", getRole());
-    }
   }, []);
 
   const data = uploadedData ?? mockResumeData;
   const isUsingMock = hydrated && !uploadedData;
+  const useNoel = hydrated && theme === "noel";
+
+  // Render the dedicated Noel theme as a full-page experience (no chrome).
+  if (useNoel) {
+    return (
+      <div className="relative">
+        <header className="absolute top-0 inset-x-0 z-20">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+            <Link to="/" className="text-lg font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent hover:opacity-80 transition-opacity">
+              Algoprep
+            </Link>
+            <div className="flex items-center gap-2">
+              <Link to="/themes">
+                <Button variant="outline" size="sm" className="rounded-lg border-slate-700 bg-slate-900/70 backdrop-blur text-slate-300 hover:bg-slate-800 hover:text-white">
+                  <Palette className="h-3.5 w-3.5 mr-1" /> Change Theme
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </header>
+        <NoelTemplate data={data} />
+      </div>
+    );
+  }
+
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-blue-50/40">

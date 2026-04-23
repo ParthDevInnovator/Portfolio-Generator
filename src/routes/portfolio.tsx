@@ -49,21 +49,22 @@ function PortfolioPage() {
   const isUsingMock = hydrated && !uploadedData;
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-blue-50/40">
       {/* Top bar */}
-      <header className="border-b bg-card/80 backdrop-blur-sm sticky top-0 z-10">
-        <div className="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between">
+      <header className="border-b border-slate-200/70 bg-white/70 backdrop-blur-md sticky top-0 z-10">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <Link to="/" className="text-lg font-bold text-primary hover:opacity-80 transition-opacity">
+            <Link to="/" className="text-lg font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent hover:opacity-80 transition-opacity">
               Algoprep
             </Link>
-            <span className="text-xs text-muted-foreground">/ Portfolio Preview</span>
+            <span className="text-xs text-slate-400">/ Portfolio Preview</span>
           </div>
           <div className="flex items-center gap-2">
             <Button
               variant={template === "minimal" ? "default" : "outline"}
               size="sm"
               onClick={() => setTemplate("minimal")}
+              className={template === "minimal" ? "rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white border-0" : "rounded-lg"}
             >
               Minimal
             </Button>
@@ -71,6 +72,7 @@ function PortfolioPage() {
               variant={template === "card" ? "default" : "outline"}
               size="sm"
               onClick={() => setTemplate("card")}
+              className={template === "card" ? "rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white border-0" : "rounded-lg"}
             >
               Card
             </Button>
@@ -80,17 +82,16 @@ function PortfolioPage() {
 
       {/* Role banner */}
       {role && (
-        <div className="max-w-5xl mx-auto px-4 pt-4">
-          <div
-            className="rounded-lg border p-3 text-sm flex items-center justify-between"
-            style={{ background: "var(--gradient-card)", borderColor: "color-mix(in oklab, var(--primary) 25%, transparent)" }}
-          >
-            <span className="inline-flex items-center gap-2 text-primary-dark font-medium">
-              <Briefcase className="h-4 w-4" />
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-4">
+          <div className="rounded-xl border border-blue-100 bg-gradient-to-r from-blue-50 to-indigo-50 p-3.5 text-sm flex items-center justify-between shadow-sm">
+            <span className="inline-flex items-center gap-2 text-blue-800 font-semibold">
+              <span className="inline-flex items-center justify-center h-7 w-7 rounded-lg bg-gradient-to-br from-blue-600 to-indigo-600 text-white">
+                <Briefcase className="h-3.5 w-3.5" />
+              </span>
               Role: {ROLE_LABELS[role]}
             </span>
             <Link to="/templates">
-              <Button variant="outline" size="sm">Change Role</Button>
+              <Button variant="outline" size="sm" className="rounded-lg border-blue-200 text-blue-700 hover:bg-blue-100 hover:text-blue-800">Change Role</Button>
             </Link>
           </div>
         </div>
@@ -98,11 +99,11 @@ function PortfolioPage() {
 
       {/* Mock data notice */}
       {isUsingMock && (
-        <div className="max-w-5xl mx-auto px-4 pt-4">
-          <div className="rounded-lg bg-accent border border-border p-3 text-sm text-muted-foreground flex items-center justify-between">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-4">
+          <div className="rounded-xl bg-amber-50 border border-amber-200 p-3.5 text-sm text-amber-800 flex items-center justify-between shadow-sm">
             <span>Showing sample data. Upload your resume to see your own portfolio.</span>
             <Link to="/">
-              <Button variant="outline" size="sm">Upload Resume</Button>
+              <Button variant="outline" size="sm" className="rounded-lg border-amber-300 text-amber-800 hover:bg-amber-100">Upload Resume</Button>
             </Link>
           </div>
         </div>

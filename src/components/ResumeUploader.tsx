@@ -63,13 +63,13 @@ export function ResumeUploader() {
   };
 
   return (
-    <div className="w-full max-w-2xl mx-auto space-y-6">
+    <div className="w-full max-w-2xl mx-auto space-y-5">
       {/* Drop zone */}
       <div
-        className={`relative border-2 border-dashed rounded-xl p-10 text-center transition-colors cursor-pointer ${
+        className={`group relative border-2 border-dashed rounded-2xl p-10 text-center transition-all duration-300 cursor-pointer ${
           dragOver
-            ? "border-primary bg-primary-light"
-            : "border-border bg-surface-blue hover:border-primary/60"
+            ? "border-blue-500 bg-blue-50 shadow-[0_0_0_6px_rgba(59,130,246,0.12)]"
+            : "border-slate-300 bg-blue-50/40 hover:border-blue-400 hover:bg-blue-50 hover:shadow-[0_0_0_6px_rgba(59,130,246,0.08)]"
         }`}
         onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
         onDragLeave={() => setDragOver(false)}
@@ -91,12 +91,14 @@ export function ResumeUploader() {
             if (f) handleFile(f);
           }}
         />
-        <UploadIcon />
-        <p className="mt-3 text-sm font-medium text-foreground">
+        <div className="mx-auto h-14 w-14 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white flex items-center justify-center shadow-md shadow-blue-500/30 group-hover:scale-105 transition-transform">
+          <UploadIcon />
+        </div>
+        <p className="mt-4 text-base font-semibold text-slate-800">
           {file ? file.name : "Drag & drop your resume here"}
         </p>
-        <p className="mt-1 text-xs text-muted-foreground">
-          PDF or DOCX, max 5MB
+        <p className="mt-1 text-xs text-slate-500">
+          or click to browse · PDF or DOCX, max 5MB
         </p>
       </div>
 
@@ -104,14 +106,14 @@ export function ResumeUploader() {
       <Button
         onClick={handleUpload}
         disabled={!file || loading}
-        className="w-full h-11 text-base"
+        className="w-full h-12 text-base font-semibold rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-md shadow-blue-500/25 hover:shadow-lg hover:shadow-indigo-500/30 hover:scale-[1.01] active:scale-[0.99] transition-all disabled:opacity-50 disabled:hover:scale-100 disabled:shadow-none"
       >
         {loading ? "Parsing…" : "Upload & Extract Text"}
       </Button>
 
       {/* Error */}
       {error && (
-        <div className="rounded-lg bg-destructive/10 border border-destructive/20 p-4 text-sm text-destructive">
+        <div className="rounded-xl bg-red-50 border border-red-200 p-4 text-sm text-red-700">
           {error}
         </div>
       )}
@@ -119,18 +121,21 @@ export function ResumeUploader() {
       {/* Result */}
       {result && (
         <div className="space-y-4">
-          <div className="rounded-xl border bg-card p-6 space-y-3">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-3 shadow-sm">
             <div className="flex items-center justify-between">
-              <h3 className="text-lg font-semibold text-foreground">Extracted Text</h3>
-              <span className="text-xs font-mono bg-primary-light text-primary-dark rounded-full px-3 py-1">
+              <h3 className="text-lg font-semibold text-slate-900">Extracted Text</h3>
+              <span className="text-xs font-mono bg-blue-50 text-blue-700 border border-blue-100 rounded-full px-3 py-1">
                 {result.fileType} · {result.charCount.toLocaleString()} chars
               </span>
             </div>
-            <pre className="max-h-96 overflow-auto rounded-lg bg-muted p-4 text-sm text-foreground whitespace-pre-wrap font-mono leading-relaxed">
+            <pre className="max-h-96 overflow-auto rounded-xl bg-slate-50 border border-slate-100 p-4 text-sm text-slate-700 whitespace-pre-wrap font-mono leading-relaxed">
               {result.extractedText}
             </pre>
           </div>
-          <Button onClick={handlePreviewPortfolio} className="w-full h-11 text-base">
+          <Button
+            onClick={handlePreviewPortfolio}
+            className="w-full h-12 text-base font-semibold rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-md shadow-blue-500/25 hover:shadow-lg hover:scale-[1.01] active:scale-[0.99] transition-all"
+          >
             Continue: Choose Your Role →
           </Button>
         </div>
@@ -143,11 +148,11 @@ function UploadIcon() {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      className="mx-auto h-10 w-10 text-primary"
+      className="h-7 w-7"
       fill="none"
       viewBox="0 0 24 24"
       stroke="currentColor"
-      strokeWidth={1.5}
+      strokeWidth={1.8}
     >
       <path
         strokeLinecap="round"

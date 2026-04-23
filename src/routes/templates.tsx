@@ -48,7 +48,11 @@ function TemplatesPage() {
   const handleContinue = () => {
     if (!selected) return;
     setRole(selected);
-    navigate({ to: "/portfolio" });
+    if (selected === "sde") {
+      navigate({ to: "/themes" });
+    } else {
+      navigate({ to: "/portfolio" });
+    }
   };
 
   return (

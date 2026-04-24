@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
-import { Moon, TerminalSquare, BookOpen } from "lucide-react";
+import { Moon, TerminalSquare, BookOpen, Sparkles } from "lucide-react";
 
-type ThemeVariant = "noel" | "mohit" | "pulik";
+type ThemeVariant = "noel" | "mohit" | "pulik" | "akshay";
 
 interface ThemeCardProps {
   name: string;

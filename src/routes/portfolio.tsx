@@ -11,6 +11,7 @@ import { SimpleCardTemplate } from "@/components/templates/SimpleCardTemplate";
 import { NoelTemplate } from "@/components/templates/NoelTemplate";
 import { MohitTemplate } from "@/components/templates/MohitTemplate";
 import { PulikTemplate } from "@/components/templates/PulikTemplate";
+import { AkshayTemplate } from "@/components/templates/AkshayTemplate";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/portfolio")({
@@ -53,11 +54,13 @@ function PortfolioPage() {
   const useNoel = hydrated && theme === "noel";
   const useMohit = hydrated && theme === "mohit";
   const usePulik = hydrated && theme === "pulik";
+  const useAkshay = hydrated && theme === "akshay";
 
   // Render the dedicated theme as a full-page experience (no chrome).
-  if (useNoel || useMohit || usePulik) {
+  if (useNoel || useMohit || usePulik || useAkshay) {
     const isMohit = useMohit;
     const isPulik = usePulik;
+    const isAkshay = useAkshay;
     return (
       <div className="relative">
         <header className="absolute top-0 inset-x-0 z-20">
@@ -69,6 +72,8 @@ function PortfolioPage() {
                   ? "text-lg font-bold font-mono text-green-400 hover:opacity-80 transition-opacity"
                   : isPulik
                   ? "text-lg font-bold text-sky-400 hover:opacity-80 transition-opacity"
+                  : isAkshay
+                  ? "text-lg font-bold bg-gradient-to-r from-teal-500 to-emerald-600 bg-clip-text text-transparent hover:opacity-80 transition-opacity"
                   : "text-lg font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent hover:opacity-80 transition-opacity"
               }
             >
@@ -84,6 +89,8 @@ function PortfolioPage() {
                       ? "rounded-lg border-green-500/30 bg-black/60 backdrop-blur text-green-300 hover:bg-green-500/10 hover:text-green-200 font-mono"
                       : isPulik
                       ? "rounded-lg border-sky-500/30 bg-gray-950/70 backdrop-blur text-sky-300 hover:bg-sky-500/10 hover:text-sky-200"
+                      : isAkshay
+                      ? "rounded-lg border-teal-200 bg-white/80 backdrop-blur text-teal-700 hover:bg-teal-50 hover:text-teal-800 shadow-sm"
                       : "rounded-lg border-slate-700 bg-slate-900/70 backdrop-blur text-slate-300 hover:bg-slate-800 hover:text-white"
                   }
                 >
@@ -93,7 +100,15 @@ function PortfolioPage() {
             </div>
           </div>
         </header>
-        {isMohit ? <MohitTemplate data={data} /> : isPulik ? <PulikTemplate data={data} /> : <NoelTemplate data={data} />}
+        {isMohit ? (
+          <MohitTemplate data={data} />
+        ) : isPulik ? (
+          <PulikTemplate data={data} />
+        ) : isAkshay ? (
+          <AkshayTemplate data={data} />
+        ) : (
+          <NoelTemplate data={data} />
+        )}
       </div>
     );
   }

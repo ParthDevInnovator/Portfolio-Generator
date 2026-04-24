@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
-import { Moon, TerminalSquare } from "lucide-react";
+import { Moon, TerminalSquare, BookOpen } from "lucide-react";
 
-type ThemeVariant = "noel" | "mohit";
+type ThemeVariant = "noel" | "mohit" | "pulik";
 
 interface ThemeCardProps {
   name: string;
@@ -12,20 +12,26 @@ interface ThemeCardProps {
 
 export function ThemeCard({ name, description, variant = "noel", onSelect }: ThemeCardProps) {
   const isMohit = variant === "mohit";
+  const isPulik = variant === "pulik";
+
+  const containerClass = isMohit
+    ? "group relative overflow-hidden rounded-2xl border border-slate-800 bg-gradient-to-br from-[#0a0e14] via-[#0d1117] to-black p-6 shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-green-500/20"
+    : isPulik
+    ? "group relative overflow-hidden rounded-2xl border border-gray-800 bg-gradient-to-br from-gray-950 via-gray-900 to-gray-950 p-6 shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-sky-500/20"
+    : "group relative overflow-hidden rounded-2xl border border-slate-800 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 p-6 shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-blue-500/20";
 
   return (
-    <div
-      className={
-        isMohit
-          ? "group relative overflow-hidden rounded-2xl border border-slate-800 bg-gradient-to-br from-[#0a0e14] via-[#0d1117] to-black p-6 shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-green-500/20"
-          : "group relative overflow-hidden rounded-2xl border border-slate-800 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 p-6 shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-blue-500/20"
-      }
-    >
+    <div className={containerClass}>
       {/* Decorative gradient orbs */}
       {isMohit ? (
         <>
           <div className="pointer-events-none absolute -top-16 -right-16 h-40 w-40 rounded-full bg-gradient-to-br from-green-500/25 to-cyan-500/20 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-16 -left-16 h-40 w-40 rounded-full bg-gradient-to-br from-cyan-500/15 to-green-500/15 blur-3xl" />
+        </>
+      ) : isPulik ? (
+        <>
+          <div className="pointer-events-none absolute -top-16 -right-16 h-40 w-40 rounded-full bg-gradient-to-br from-sky-500/25 to-blue-500/20 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-16 -left-16 h-40 w-40 rounded-full bg-gradient-to-br from-blue-500/15 to-sky-500/15 blur-3xl" />
         </>
       ) : (
         <>
@@ -56,6 +62,17 @@ export function ThemeCard({ name, description, variant = "noel", onSelect }: The
                 $ <span className="inline-block h-2 w-1 align-middle bg-green-400 animate-pulse" />
               </div>
             </div>
+          ) : isPulik ? (
+            <div className="space-y-2">
+              <div className="h-2.5 w-1/2 rounded bg-white/90" />
+              <div className="h-1.5 w-1/3 rounded bg-sky-400/70" />
+              <div className="h-1 w-full rounded bg-slate-800" />
+              <div className="h-1 w-5/6 rounded bg-slate-800" />
+              <div className="grid grid-cols-2 gap-1.5 pt-2">
+                <div className="h-8 rounded border border-sky-500/20 bg-slate-900" />
+                <div className="h-8 rounded border border-sky-500/20 bg-slate-900" />
+              </div>
+            </div>
           ) : (
             <div className="space-y-2">
               <div className="h-2.5 w-2/3 rounded bg-gradient-to-r from-blue-500 to-purple-500" />
@@ -77,10 +94,12 @@ export function ThemeCard({ name, description, variant = "noel", onSelect }: The
           className={
             isMohit
               ? "inline-flex items-center justify-center h-10 w-10 rounded-xl bg-gradient-to-br from-green-600 to-cyan-600 text-white shadow-lg shadow-green-500/30 mb-3"
+              : isPulik
+              ? "inline-flex items-center justify-center h-10 w-10 rounded-xl bg-gradient-to-br from-sky-600 to-blue-600 text-white shadow-lg shadow-sky-500/30 mb-3"
               : "inline-flex items-center justify-center h-10 w-10 rounded-xl bg-gradient-to-br from-blue-600 to-purple-600 text-white shadow-lg shadow-blue-500/30 mb-3"
           }
         >
-          {isMohit ? <TerminalSquare className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+          {isMohit ? <TerminalSquare className="h-5 w-5" /> : isPulik ? <BookOpen className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
         </span>
         <h3 className="text-xl font-bold text-white mb-1.5">{name}</h3>
         <p className="text-sm text-slate-400 leading-relaxed mb-5">{description}</p>
@@ -89,6 +108,8 @@ export function ThemeCard({ name, description, variant = "noel", onSelect }: The
           className={
             isMohit
               ? "w-full rounded-lg bg-gradient-to-r from-green-600 to-cyan-600 hover:from-green-700 hover:to-cyan-700 text-white border-0 font-semibold shadow-md shadow-green-500/25 hover:shadow-lg transition-all"
+              : isPulik
+              ? "w-full rounded-lg bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-700 hover:to-blue-700 text-white border-0 font-semibold shadow-md shadow-sky-500/25 hover:shadow-lg transition-all"
               : "w-full rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white border-0 font-semibold shadow-md shadow-blue-500/25 hover:shadow-lg transition-all"
           }
         >

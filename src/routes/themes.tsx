@@ -66,7 +66,7 @@ function ThemesPage() {
           </p>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 max-w-3xl mx-auto">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 max-w-5xl mx-auto">
           <ThemeCard
             name="Noel"
             variant="noel"
@@ -78,6 +78,12 @@ function ThemesPage() {
             variant="mohit"
             description="Terminal-style developer portfolio inspired by the CLI and your favorite code editor."
             onSelect={() => handleSelect("mohit")}
+          />
+          <ThemeCard
+            name="Pulik"
+            variant="pulik"
+            description="Clean content-focused portfolio — a blog and portfolio hybrid with a narrow, readable layout."
+            onSelect={() => handleSelect("pulik")}
           />
         </div>
       </main>

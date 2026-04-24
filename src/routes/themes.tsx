@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { ThemeCard } from "@/components/themes/ThemeCard";
-import { setTheme } from "@/lib/themeStore";
+import { setTheme, type PortfolioTheme } from "@/lib/themeStore";
 import { getRole, ROLE_LABELS, type DevRole } from "@/lib/roleStore";
 
 export const Route = createFileRoute("/themes")({
@@ -25,8 +25,8 @@ function ThemesPage() {
     setRoleState(getRole());
   }, []);
 
-  const handleSelect = () => {
-    setTheme("noel");
+  const handleSelect = (theme: PortfolioTheme) => {
+    setTheme(theme);
     navigate({ to: "/portfolio" });
   };
 
@@ -66,11 +66,18 @@ function ThemesPage() {
           </p>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 max-w-3xl mx-auto">
+        <div className="grid gap-6 sm:grid-cols-2 max-w-3xl mx-auto">
           <ThemeCard
             name="Noel"
-            description="Dark modern developer portfolio with gradient accents and a focus on projects."
-            onSelect={handleSelect}
+            variant="noel"
+            description="Modern dark portfolio with gradient accents and a focus on projects."
+            onSelect={() => handleSelect("noel")}
+          />
+          <ThemeCard
+            name="Mohit"
+            variant="mohit"
+            description="Terminal-style developer portfolio inspired by the CLI and your favorite code editor."
+            onSelect={() => handleSelect("mohit")}
           />
         </div>
       </main>

@@ -30,6 +30,8 @@ function ThemesPage() {
     navigate({ to: "/portfolio" });
   };
 
+  const isFrontend = role === "frontend";
+
   return (
     <div className="min-h-screen bg-slate-950 text-slate-200">
       {/* Ambient background */}
@@ -66,26 +68,37 @@ function ThemesPage() {
           </p>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 max-w-5xl mx-auto">
-          <ThemeCard
-            name="Noel"
-            variant="noel"
-            description="Modern dark portfolio with gradient accents and a focus on projects."
-            onSelect={() => handleSelect("noel")}
-          />
-          <ThemeCard
-            name="Mohit"
-            variant="mohit"
-            description="Terminal-style developer portfolio inspired by the CLI and your favorite code editor."
-            onSelect={() => handleSelect("mohit")}
-          />
-          <ThemeCard
-            name="Pulik"
-            variant="pulik"
-            description="Clean content-focused portfolio — a blog and portfolio hybrid with a narrow, readable layout."
-            onSelect={() => handleSelect("pulik")}
-          />
-        </div>
+        {isFrontend ? (
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 max-w-5xl mx-auto">
+            <ThemeCard
+              name="Akshay"
+              variant="akshay"
+              description="Clean modern frontend portfolio — light, minimal, and visual."
+              onSelect={() => handleSelect("akshay")}
+            />
+          </div>
+        ) : (
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 max-w-5xl mx-auto">
+            <ThemeCard
+              name="Noel"
+              variant="noel"
+              description="Modern dark portfolio with gradient accents and a focus on projects."
+              onSelect={() => handleSelect("noel")}
+            />
+            <ThemeCard
+              name="Mohit"
+              variant="mohit"
+              description="Terminal-style developer portfolio inspired by the CLI and your favorite code editor."
+              onSelect={() => handleSelect("mohit")}
+            />
+            <ThemeCard
+              name="Pulik"
+              variant="pulik"
+              description="Clean content-focused portfolio — a blog and portfolio hybrid with a narrow, readable layout."
+              onSelect={() => handleSelect("pulik")}
+            />
+          </div>
+        )}
       </main>
     </div>
   );

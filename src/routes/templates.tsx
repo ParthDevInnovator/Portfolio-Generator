@@ -48,7 +48,7 @@ function TemplatesPage() {
   const handleContinue = () => {
     if (!selected) return;
     setRole(selected);
-    if (selected === "sde" || selected === "frontend") {
+    if (selected === "sde" || selected === "frontend" || selected === "backend") {
       navigate({ to: "/themes" });
     } else {
       navigate({ to: "/portfolio" });

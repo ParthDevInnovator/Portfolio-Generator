@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
-import { Moon, TerminalSquare, BookOpen, Sparkles } from "lucide-react";
+import { Moon, TerminalSquare, BookOpen, Sparkles, Flame } from "lucide-react";
 
-type ThemeVariant = "noel" | "mohit" | "pulik" | "akshay";
+type ThemeVariant = "noel" | "mohit" | "pulik" | "akshay" | "kushwi";
 
 interface ThemeCardProps {
   name: string;
@@ -14,6 +14,7 @@ export function ThemeCard({ name, description, variant = "noel", onSelect }: The
   const isMohit = variant === "mohit";
   const isPulik = variant === "pulik";
   const isAkshay = variant === "akshay";
+  const isKushwi = variant === "kushwi";
 
   const containerClass = isMohit
     ? "group relative overflow-hidden rounded-2xl border border-slate-800 bg-gradient-to-br from-[#0a0e14] via-[#0d1117] to-black p-6 shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-green-500/20"

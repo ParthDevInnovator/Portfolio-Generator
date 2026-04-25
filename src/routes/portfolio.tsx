@@ -56,12 +56,14 @@ function PortfolioPage() {
   const useMohit = hydrated && theme === "mohit";
   const usePulik = hydrated && theme === "pulik";
   const useAkshay = hydrated && theme === "akshay";
+  const useKushwi = hydrated && theme === "kushwi";
 
   // Render the dedicated theme as a full-page experience (no chrome).
-  if (useNoel || useMohit || usePulik || useAkshay) {
+  if (useNoel || useMohit || usePulik || useAkshay || useKushwi) {
     const isMohit = useMohit;
     const isPulik = usePulik;
     const isAkshay = useAkshay;
+    const isKushwi = useKushwi;
     return (
       <div className="relative">
         <header className="absolute top-0 inset-x-0 z-20">

@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
-import { Moon, TerminalSquare, BookOpen, Sparkles, Flame } from "lucide-react";
+import { Moon, TerminalSquare, BookOpen, Sparkles, Flame, Server } from "lucide-react";
 
-type ThemeVariant = "noel" | "mohit" | "pulik" | "akshay" | "kushwi";
+type ThemeVariant = "noel" | "mohit" | "pulik" | "akshay" | "kushwi" | "hafiq";
 
 interface ThemeCardProps {
   name: string;
@@ -15,6 +15,7 @@ export function ThemeCard({ name, description, variant = "noel", onSelect }: The
   const isPulik = variant === "pulik";
   const isAkshay = variant === "akshay";
   const isKushwi = variant === "kushwi";
+  const isHafiq = variant === "hafiq";
 
   const containerClass = isMohit
     ? "group relative overflow-hidden rounded-2xl border border-slate-800 bg-gradient-to-br from-[#0a0e14] via-[#0d1117] to-black p-6 shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-green-500/20"
@@ -24,6 +25,8 @@ export function ThemeCard({ name, description, variant = "noel", onSelect }: The
     ? "group relative overflow-hidden rounded-2xl border border-gray-200 bg-gradient-to-br from-white via-gray-50 to-teal-50/40 p-6 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-teal-500/20"
     : isKushwi
     ? "group relative overflow-hidden rounded-2xl border border-orange-900/40 bg-gradient-to-br from-[#0a0612] via-[#15080d] to-black p-6 shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-orange-500/30"
+    : isHafiq
+    ? "group relative overflow-hidden rounded-2xl border border-slate-800 bg-gradient-to-br from-black via-[#06100c] to-black p-6 shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-emerald-500/20"
     : "group relative overflow-hidden rounded-2xl border border-slate-800 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 p-6 shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-blue-500/20";
 
   return (

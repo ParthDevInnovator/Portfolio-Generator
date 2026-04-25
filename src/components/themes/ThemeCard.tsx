@@ -52,6 +52,11 @@ export function ThemeCard({ name, description, variant = "noel", onSelect }: The
           <div className="pointer-events-none absolute -top-16 -right-16 h-40 w-40 rounded-full bg-gradient-to-br from-orange-500/35 to-red-600/30 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-16 -left-16 h-40 w-40 rounded-full bg-gradient-to-br from-red-600/25 to-orange-500/20 blur-3xl" />
         </>
+      ) : isHafiq ? (
+        <>
+          <div className="pointer-events-none absolute -top-16 -right-16 h-40 w-40 rounded-full bg-gradient-to-br from-emerald-500/25 to-orange-500/15 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-16 -left-16 h-40 w-40 rounded-full bg-gradient-to-br from-orange-500/15 to-emerald-500/15 blur-3xl" />
+        </>
       ) : (
         <>
           <div className="pointer-events-none absolute -top-16 -right-16 h-40 w-40 rounded-full bg-gradient-to-br from-blue-500/30 to-purple-500/30 blur-3xl" />
@@ -132,6 +137,24 @@ export function ThemeCard({ name, description, variant = "noel", onSelect }: The
                 <span className="h-1.5 w-6 rounded bg-orange-400/60" />
               </div>
             </div>
+          ) : isHafiq ? (
+            <div className="space-y-1.5 font-mono text-[10px]">
+              <div className="flex items-center gap-1.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(16,185,129,0.8)]" />
+                <span className="text-emerald-400 tracking-widest text-[9px]">SYSTEM ONLINE</span>
+              </div>
+              <div className="h-2.5 w-2/3 rounded bg-white/90" />
+              <div className="h-1.5 w-1/3 rounded bg-orange-400/80" />
+              <div className="grid grid-cols-2 gap-1.5 pt-1.5">
+                <div className="h-6 rounded border border-emerald-500/20 bg-gray-900" />
+                <div className="h-6 rounded border border-emerald-500/20 bg-gray-900" />
+              </div>
+              <div className="flex gap-1 pt-0.5">
+                <span className="h-1.5 w-5 rounded bg-emerald-500/70" />
+                <span className="h-1.5 w-5 rounded bg-orange-500/60" />
+                <span className="h-1.5 w-5 rounded bg-emerald-500/50" />
+              </div>
+            </div>
           ) : (
             <div className="space-y-2">
               <div className="h-2.5 w-2/3 rounded bg-gradient-to-r from-blue-500 to-purple-500" />
@@ -159,6 +182,8 @@ export function ThemeCard({ name, description, variant = "noel", onSelect }: The
               ? "inline-flex items-center justify-center h-10 w-10 rounded-xl bg-gradient-to-br from-teal-500 to-emerald-600 text-white shadow-lg shadow-teal-500/30 mb-3"
               : isKushwi
               ? "inline-flex items-center justify-center h-10 w-10 rounded-xl bg-gradient-to-br from-orange-500 to-red-600 text-white shadow-lg shadow-orange-500/40 mb-3"
+              : isHafiq
+              ? "inline-flex items-center justify-center h-10 w-10 rounded-xl bg-gradient-to-br from-emerald-500 to-orange-500 text-black shadow-lg shadow-emerald-500/30 mb-3"
               : "inline-flex items-center justify-center h-10 w-10 rounded-xl bg-gradient-to-br from-blue-600 to-purple-600 text-white shadow-lg shadow-blue-500/30 mb-3"
           }
         >
@@ -170,6 +195,8 @@ export function ThemeCard({ name, description, variant = "noel", onSelect }: The
             <Sparkles className="h-5 w-5" />
           ) : isKushwi ? (
             <Flame className="h-5 w-5" />
+          ) : isHafiq ? (
+            <Server className="h-5 w-5" />
           ) : (
             <Moon className="h-5 w-5" />
           )}
@@ -191,6 +218,8 @@ export function ThemeCard({ name, description, variant = "noel", onSelect }: The
               ? "w-full rounded-lg bg-gradient-to-r from-teal-500 to-emerald-600 hover:from-teal-600 hover:to-emerald-700 text-white border-0 font-semibold shadow-md shadow-teal-500/25 hover:shadow-lg transition-all"
               : isKushwi
               ? "w-full rounded-lg bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white border-0 font-semibold shadow-md shadow-orange-500/40 hover:shadow-lg hover:shadow-orange-500/60 transition-all"
+              : isHafiq
+              ? "w-full rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black border-0 font-semibold shadow-md shadow-emerald-500/30 hover:shadow-lg hover:shadow-emerald-400/50 transition-all"
               : "w-full rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white border-0 font-semibold shadow-md shadow-blue-500/25 hover:shadow-lg transition-all"
           }
         >

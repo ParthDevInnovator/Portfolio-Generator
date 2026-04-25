@@ -69,12 +69,18 @@ function ThemesPage() {
         </div>
 
         {isFrontend ? (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 max-w-5xl mx-auto">
+          <div className="grid gap-6 sm:grid-cols-2 max-w-3xl mx-auto">
             <ThemeCard
               name="Akshay"
               variant="akshay"
               description="Clean modern frontend portfolio — light, minimal, and visual."
               onSelect={() => handleSelect("akshay")}
+            />
+            <ThemeCard
+              name="Kushwi"
+              variant="kushwi"
+              description="Animated dark frontend portfolio — full-screen hero with rotating typewriter text and orange glow."
+              onSelect={() => handleSelect("kushwi")}
             />
           </div>
         ) : (

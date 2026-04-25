@@ -13,6 +13,7 @@ import { MohitTemplate } from "@/components/templates/MohitTemplate";
 import { PulikTemplate } from "@/components/templates/PulikTemplate";
 import { AkshayTemplate } from "@/components/templates/AkshayTemplate";
 import { KushwiTemplate } from "@/components/templates/KushwiTemplate";
+import { HafiqTemplate } from "@/components/templates/HafiqTemplate";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/portfolio")({
@@ -57,13 +58,15 @@ function PortfolioPage() {
   const usePulik = hydrated && theme === "pulik";
   const useAkshay = hydrated && theme === "akshay";
   const useKushwi = hydrated && theme === "kushwi";
+  const useHafiq = hydrated && theme === "hafiq";
 
   // Render the dedicated theme as a full-page experience (no chrome).
-  if (useNoel || useMohit || usePulik || useAkshay || useKushwi) {
+  if (useNoel || useMohit || usePulik || useAkshay || useKushwi || useHafiq) {
     const isMohit = useMohit;
     const isPulik = usePulik;
     const isAkshay = useAkshay;
     const isKushwi = useKushwi;
+    const isHafiq = useHafiq;
     return (
       <div className="relative">
         <header className="absolute top-0 inset-x-0 z-20">

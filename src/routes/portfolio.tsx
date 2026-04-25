@@ -12,6 +12,7 @@ import { NoelTemplate } from "@/components/templates/NoelTemplate";
 import { MohitTemplate } from "@/components/templates/MohitTemplate";
 import { PulikTemplate } from "@/components/templates/PulikTemplate";
 import { AkshayTemplate } from "@/components/templates/AkshayTemplate";
+import { KushwiTemplate } from "@/components/templates/KushwiTemplate";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/portfolio")({

@@ -77,6 +77,8 @@ function PortfolioPage() {
                   ? "text-lg font-bold text-sky-400 hover:opacity-80 transition-opacity"
                   : isAkshay
                   ? "text-lg font-bold bg-gradient-to-r from-teal-500 to-emerald-600 bg-clip-text text-transparent hover:opacity-80 transition-opacity"
+                  : isKushwi
+                  ? "text-lg font-bold bg-gradient-to-r from-orange-400 to-red-500 bg-clip-text text-transparent hover:opacity-80 transition-opacity"
                   : "text-lg font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent hover:opacity-80 transition-opacity"
               }
             >
@@ -94,6 +96,8 @@ function PortfolioPage() {
                       ? "rounded-lg border-sky-500/30 bg-gray-950/70 backdrop-blur text-sky-300 hover:bg-sky-500/10 hover:text-sky-200"
                       : isAkshay
                       ? "rounded-lg border-teal-200 bg-white/80 backdrop-blur text-teal-700 hover:bg-teal-50 hover:text-teal-800 shadow-sm"
+                      : isKushwi
+                      ? "rounded-lg border-orange-500/30 bg-black/60 backdrop-blur text-orange-300 hover:bg-orange-500/10 hover:text-orange-200"
                       : "rounded-lg border-slate-700 bg-slate-900/70 backdrop-blur text-slate-300 hover:bg-slate-800 hover:text-white"
                   }
                 >
@@ -109,6 +113,8 @@ function PortfolioPage() {
           <PulikTemplate data={data} />
         ) : isAkshay ? (
           <AkshayTemplate data={data} />
+        ) : isKushwi ? (
+          <KushwiTemplate data={data} />
         ) : (
           <NoelTemplate data={data} />
         )}

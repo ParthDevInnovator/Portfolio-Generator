@@ -84,6 +84,15 @@ function ThemesPage() {
               onSelect={() => handleSelect("kushwi")}
             />
           </div>
+        ) : isBackend ? (
+          <div className="grid gap-6 sm:grid-cols-2 max-w-3xl mx-auto">
+            <ThemeCard
+              name="Hafiq"
+              variant="hafiq"
+              description="System-focused backend portfolio — dark, dense, and serious. Built for engineers."
+              onSelect={() => handleSelect("hafiq")}
+            />
+          </div>
         ) : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 max-w-5xl mx-auto">
             <ThemeCard

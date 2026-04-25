@@ -1,7 +1,7 @@
 /**
  * Persists the selected portfolio theme in sessionStorage.
  */
-export type PortfolioTheme = "noel" | "mohit" | "pulik" | "akshay" | "kushwi";
+export type PortfolioTheme = "noel" | "mohit" | "pulik" | "akshay" | "kushwi" | "hafiq";
 
 const STORAGE_KEY = "algoprep:theme";
 
@@ -11,6 +11,7 @@ export const THEME_LABELS: Record<PortfolioTheme, string> = {
   pulik: "Pulik",
   akshay: "Akshay",
   kushwi: "Kushwi",
+  hafiq: "Hafiq",
 };
 
 export function setTheme(theme: PortfolioTheme) {
@@ -25,7 +26,7 @@ export function setTheme(theme: PortfolioTheme) {
 export function getTheme(): PortfolioTheme | null {
   if (typeof window === "undefined") return null;
   const v = window.sessionStorage.getItem(STORAGE_KEY);
-  return v === "noel" || v === "mohit" || v === "pulik" || v === "akshay" || v === "kushwi"
+  return v === "noel" || v === "mohit" || v === "pulik" || v === "akshay" || v === "kushwi" || v === "hafiq"
     ? v
     : null;
 }

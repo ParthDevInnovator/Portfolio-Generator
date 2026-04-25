@@ -13,6 +13,7 @@ import { MohitTemplate } from "@/components/templates/MohitTemplate";
 import { PulikTemplate } from "@/components/templates/PulikTemplate";
 import { AkshayTemplate } from "@/components/templates/AkshayTemplate";
 import { KushwiTemplate } from "@/components/templates/KushwiTemplate";
+import { HafiqTemplate } from "@/components/templates/HafiqTemplate";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/portfolio")({
@@ -57,13 +58,15 @@ function PortfolioPage() {
   const usePulik = hydrated && theme === "pulik";
   const useAkshay = hydrated && theme === "akshay";
   const useKushwi = hydrated && theme === "kushwi";
+  const useHafiq = hydrated && theme === "hafiq";
 
   // Render the dedicated theme as a full-page experience (no chrome).
-  if (useNoel || useMohit || usePulik || useAkshay || useKushwi) {
+  if (useNoel || useMohit || usePulik || useAkshay || useKushwi || useHafiq) {
     const isMohit = useMohit;
     const isPulik = usePulik;
     const isAkshay = useAkshay;
     const isKushwi = useKushwi;
+    const isHafiq = useHafiq;
     return (
       <div className="relative">
         <header className="absolute top-0 inset-x-0 z-20">
@@ -79,6 +82,8 @@ function PortfolioPage() {
                   ? "text-lg font-bold bg-gradient-to-r from-teal-500 to-emerald-600 bg-clip-text text-transparent hover:opacity-80 transition-opacity"
                   : isKushwi
                   ? "text-lg font-bold bg-gradient-to-r from-orange-400 to-red-500 bg-clip-text text-transparent hover:opacity-80 transition-opacity"
+                  : isHafiq
+                  ? "text-lg font-bold font-mono bg-gradient-to-r from-emerald-400 to-orange-400 bg-clip-text text-transparent hover:opacity-80 transition-opacity"
                   : "text-lg font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent hover:opacity-80 transition-opacity"
               }
             >
@@ -98,6 +103,8 @@ function PortfolioPage() {
                       ? "rounded-lg border-teal-200 bg-white/80 backdrop-blur text-teal-700 hover:bg-teal-50 hover:text-teal-800 shadow-sm"
                       : isKushwi
                       ? "rounded-lg border-orange-500/30 bg-black/60 backdrop-blur text-orange-300 hover:bg-orange-500/10 hover:text-orange-200"
+                      : isHafiq
+                      ? "rounded-lg border-emerald-500/30 bg-black/60 backdrop-blur text-emerald-300 hover:bg-emerald-500/10 hover:text-emerald-200 font-mono"
                       : "rounded-lg border-slate-700 bg-slate-900/70 backdrop-blur text-slate-300 hover:bg-slate-800 hover:text-white"
                   }
                 >
@@ -115,6 +122,8 @@ function PortfolioPage() {
           <AkshayTemplate data={data} />
         ) : isKushwi ? (
           <KushwiTemplate data={data} />
+        ) : isHafiq ? (
+          <HafiqTemplate data={data} />
         ) : (
           <NoelTemplate data={data} />
         )}

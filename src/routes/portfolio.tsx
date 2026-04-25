@@ -82,6 +82,8 @@ function PortfolioPage() {
                   ? "text-lg font-bold bg-gradient-to-r from-teal-500 to-emerald-600 bg-clip-text text-transparent hover:opacity-80 transition-opacity"
                   : isKushwi
                   ? "text-lg font-bold bg-gradient-to-r from-orange-400 to-red-500 bg-clip-text text-transparent hover:opacity-80 transition-opacity"
+                  : isHafiq
+                  ? "text-lg font-bold font-mono bg-gradient-to-r from-emerald-400 to-orange-400 bg-clip-text text-transparent hover:opacity-80 transition-opacity"
                   : "text-lg font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent hover:opacity-80 transition-opacity"
               }
             >
@@ -101,6 +103,8 @@ function PortfolioPage() {
                       ? "rounded-lg border-teal-200 bg-white/80 backdrop-blur text-teal-700 hover:bg-teal-50 hover:text-teal-800 shadow-sm"
                       : isKushwi
                       ? "rounded-lg border-orange-500/30 bg-black/60 backdrop-blur text-orange-300 hover:bg-orange-500/10 hover:text-orange-200"
+                      : isHafiq
+                      ? "rounded-lg border-emerald-500/30 bg-black/60 backdrop-blur text-emerald-300 hover:bg-emerald-500/10 hover:text-emerald-200 font-mono"
                       : "rounded-lg border-slate-700 bg-slate-900/70 backdrop-blur text-slate-300 hover:bg-slate-800 hover:text-white"
                   }
                 >
@@ -118,6 +122,8 @@ function PortfolioPage() {
           <AkshayTemplate data={data} />
         ) : isKushwi ? (
           <KushwiTemplate data={data} />
+        ) : isHafiq ? (
+          <HafiqTemplate data={data} />
         ) : (
           <NoelTemplate data={data} />
         )}
